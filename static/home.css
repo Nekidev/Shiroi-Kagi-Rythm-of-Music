@@ -1,0 +1,543 @@
+@keyframes loading-anim {
+	from {
+		transform: rotate(0deg);
+	} to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pager-fade-left {
+	from {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+	} to {
+		transform: translateX(-50px) scale(.9);
+		opacity: 0;
+	}
+}
+
+@keyframes pager-fade-right {
+	from {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+	} to {
+		transform: translateX(50px) scale(.9);
+		opacity: 0;
+	}
+}
+
+@keyframes pager-enter-left {
+	from {
+		transform: translateX(-50px) scale(.9);
+		opacity: 0;
+	} to {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+		z-index: 1;
+	}
+}
+
+@keyframes pager-enter-right {
+	from {
+		transform: translateX(50px) scale(.9);
+		opacity: 0;
+	} to {
+		transform: translateX(0) scale(1);
+		opacity: 1;
+		z-index: 1;
+	}
+}
+
+@keyframes open-settings-anim {
+	from {
+		height: 90px;
+	} to {
+		height: calc(100vh - 17px);
+	}
+}
+
+@keyframes hint-anim {
+	0% {
+		opacity: 1;
+	}
+	80% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+#bg-video {
+	filter: blur(40px);
+	transition: .1s;
+}
+
+.main-content {
+	display: flex;
+	flex-direction: row;
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background-color: #0004;
+	height: 100vh;
+	width: 100vw;
+}
+
+.main-content > * {
+	display: flex;
+	flex-direction: row;
+	gap: 30px;
+	align-items: center;
+}
+
+.main-content > .left {
+	flex: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	padding: 20px 20px 0 20px;
+	align-items: stretch;
+	position: relative;
+}
+
+.main-content > .left > .top {
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	align-items: center;
+	font-size: 20px;
+	overflow: hidden;
+}
+
+.main-content > .left > .top > .loading {
+	display: block;
+	height: 15px;
+	width: 15px;
+	border-top: 2px solid white;
+	border-bottom: 2px solid white;
+	border-left: 2px solid white;
+	border-right: 2px solid transparent;
+	border-radius: 100px;
+	animation: loading-anim 2s linear 0s infinite;
+	transition: .2s;
+}
+
+.main-content > .left > .top > .song-progress-bar {
+	margin-left: auto;
+	height: 2px;
+	background-color: #0004;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	position: relative;
+	width: 150px;
+	border-radius: 100px;
+}
+
+.main-content > .left > .top > .song-progress-bar > .p {
+	width: 0;
+	height: 100%;
+	background-color: white;
+	transition: .2s;
+}
+
+
+.main-content > .left > .center {
+	flex: 1;
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	position: relative;
+}
+
+.main-content > .left > .center > .arrow-left, .main-content > .left > .center > .arrow-right {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	color: white;
+	font-size: 18px;
+	transition: .2s;
+	cursor: pointer;
+	z-index: 1;
+}
+
+.main-content > .left > .center > .arrow-left {
+	padding-right: 10px;
+}
+
+.main-content > .left > .center > .arrow-right {
+	padding-left: 10px;
+}
+
+.main-content > .left > .center > .arrow-left > i, .main-content > .left > .center > .arrow-right > i {
+	transition: .2s;
+}
+
+.main-content > .left > .center > .arrow-left:hover > i, .main-content > .left > .center > .arrow-right:hover > i {
+	transform: scale(1.2);
+	text-shadow: 0 0 5px white;
+}
+
+.main-content > .left > .center > .content {
+	flex: 1;
+	position: relative;
+}
+
+.main-content > .left > .center > .content > .tab {
+	height: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	opacity: 0;
+}
+
+.main-content > .left > .center > .content > .tab:first-child {
+	z-index: 1;
+	opacity: 1;
+}
+
+.main-content > .left > .center > .content > .tab.enter-left {
+	animation: pager-enter-left .3s forwards;
+}
+
+.main-content > .left > .center > .content > .tab.enter-right {
+	animation: pager-enter-right .3s forwards;
+}
+
+.main-content > .left > .center > .content > .tab.leave-left {
+	animation: pager-fade-left .3s forwards;
+}
+
+.main-content > .left > .center > .content > .tab.leave-right {
+	animation: pager-fade-right .3s forwards;
+}
+
+.main-content > .left > .bottom {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	align-items: flex-end;
+	height: 60px;
+}
+
+.main-content > .left > .bottom > button {
+	display: flex;
+	flex-direction: column;
+	padding: 20px 15px;
+	align-items: center;
+	justify-content: center;
+	border: 3px solid white;
+	color: white;
+	background-color: transparent;
+	font-family: 'Gemunu Libre', sans-serif;
+	margin-bottom: -3px;
+	cursor: pointer;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	transition: .2s;
+	height: fit-content;
+	box-sizing: border-box;
+	width: 75px;
+}
+
+.main-content > .left > .bottom > button > i {
+	font-size: 18px;
+	margin-bottom: -16px;
+	transition: .2s;
+}
+
+.main-content > .left > .bottom > button > .text {
+	opacity: 0;
+	transform: translateY(10px);
+	transition: .2s;
+}
+
+.main-content > .left > .bottom > button:hover {
+	background-color: white;
+	color: black;
+	box-shadow: 0 0 5px white;
+}
+
+.main-content > .left > .bottom > button:hover > i {
+	margin-bottom: 10px;
+}
+
+.main-content > .left > .bottom > button:hover > .text {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.main-content > .left > .bottom > .tips-text {
+	font-size: 16px;
+	margin: auto 0 auto auto;
+	position: relative;
+	transition: .2s;
+	cursor: default;
+	animation: hint-anim 5s forwards;
+}
+
+.main-content > .left > .bottom > .tips-text:hover {
+	transform: scale(1.1);
+}
+
+.leaderboard {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	font-size: 18px;
+	width: 100%;
+	max-width: 300px;
+	align-items: center;
+	transition: opacity .5s;
+}
+
+.leaderboard > .header {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 10px;
+	border: 3px solid white;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.leaderboard > .user {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 10px;
+	border: 3px solid white;
+	transition: .3s;
+	cursor: pointer;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.leaderboard > .user:last-child {
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+}
+
+.leaderboard > .user:hover {
+	width: calc(100% + 60px);
+	background-color: white;
+	color: black;
+	border-radius: 5px;
+}
+
+
+#leaderboard-spinner {
+	position: absolute;
+	transition: opacity .5s;
+}
+
+#leaderboard-msg {
+	position: absolute;
+	transition: opacity .5s, transform .3s;
+	cursor: default;
+	text-align: center;
+	height: 100%;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+}
+
+#leaderboard-msg > div {
+	transition: transform .3s;
+}
+
+#leaderboard-msg > div:hover {
+	transform: scale(1.1);
+}
+
+
+.main-content > .right {
+	flex: 2;
+	max-height: 100vh;
+	display: block;
+	overflow-y: auto;
+}
+
+.songs {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	position: relative;
+	align-items: flex-end;
+	min-width: fit-content;
+	padding: 20px 0px;
+}
+
+.right::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+
+
+.song {
+	padding: 10px;
+	border-top-left-radius: 10px;
+	border-bottom-left-radius: 10px;
+	color: white;
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	transition: .3s;
+	cursor: pointer;
+	width: calc(100% - 35px);
+	box-sizing: border-box;
+	border: 3px solid white;
+}
+
+.song:hover {
+	width: calc(100% - 5px);
+	background-color: white;
+	color: black;
+	box-shadow: 0 0 5px white;
+}
+
+.song > .cover {
+	height: 60px;
+	width: 60px;
+	border-radius: 5px;
+	background: black;
+	background-position: center;
+	background-size: 177%;
+	position: relative;
+	overflow: hidden;
+}
+
+.song > .cover > i {
+	opacity: 0;
+	height: 100%;
+	width: 100%;
+	background-color: #0003;
+	color: white;
+	font-size: 14px;
+	transition: .3s;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+}
+
+.song:hover > .cover > i {
+	opacity: 1;
+}
+
+.song > .text {
+	padding: 5px 0px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.song > .text > .title {
+	font-size: 18px;
+}
+
+.profile {
+	font-size: 18px;
+	display: flex;
+	flex-direction: column;
+	border: 3px solid white;
+	border-radius: 10px;
+	width: 100%;
+	max-width: 250px;
+}
+
+.profile > .header {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 20px;
+	align-items: center;
+	border-bottom: 3px solid white;
+}
+
+.profile > .header > .profile-pic {
+	height: 50px;
+	width: 50px;
+	border: 3px solid white;
+	border-radius: 50%;
+}
+
+.profile > .stats {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 10px;
+	border-bottom: 3px solid white;
+}
+
+.profile > .stats > .row {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.profile > .actions {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 10px;
+	align-items: center;
+	position: relative;
+}
+
+.profile > .actions > button {
+	padding: 5px;
+	border: 3px solid white;
+	border-radius: 5px;
+	background-color: white;
+	color: black;
+	font-family: 'Gemunu Libre', sans-serif;
+	transition: .2s;
+	cursor: pointer;
+	font-size: 16px;
+	width: 100%;
+}
+
+.profile > .actions > button:hover {
+	box-shadow: 0 0 5px white;
+}
+
+@keyframes loading-anim {
+	0% {
+		transform: rotate(0);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.spinner {
+	height: 18px;
+	width: 18px;
+	box-sizing: border-box;
+	border-top: 2px solid white;
+	border-left: 2px solid white;
+	border-bottom: 2px solid white;
+	border-right: 2px solid transparent;
+	border-radius: 100px;
+	animation: loading-anim 4s linear infinite;
+	transition: 1s;
+}

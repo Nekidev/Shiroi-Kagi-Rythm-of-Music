@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shiroi Kagi | Settings</title>
+
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" crossorigin="anonymous" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ">
+	<link href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp" rel="stylesheet">
+
+	<link rel="stylesheet" href="/static/style.css">
+	<link rel="stylesheet" href="/static/settings.css">
+</head>
+<body>
+	<video src="" id="bg-video" loop></video>
+	<div class="main-content">
+		<div class="left">
+			<div class="tabs" id="tabs">
+				<div class="tab">Audio</div>
+				<div class="tab">Video</div>
+				<div class="tab">Sources</div>
+			</div>
+			<div class="content" id="tabs-content">
+				<div class="tab" id="audio-tab" style="z-index: 1;">
+					<div class="c">
+						<div class="row">
+							<div class="title">
+								Main volume
+							</div>
+							<div class="input">
+								<input type="range" id="volume-inp" min="0" max="1" step="0.1" value="1">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">
+								Main background volume
+							</div>
+							<div class="input">
+								<input type="range" id="volume-inp" min="0" max="1" step="0.1" value=".7">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">
+								Secondary background volume
+							</div>
+							<div class="input">
+								<input type="range" id="volume-inp" min="0" max="1" step="0.1" value=".3">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">
+								SFX volume
+							</div>
+							<div class="input">
+								<input type="range" id="volume-inp" min="0" max="1" step="0.1" value="1">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab" id="video-tab">
+					<div class="c">
+						<div class="row">
+							<div class="title">Main video opacity</div>
+							<div class="input">
+								<input type="range" min="0" max="16", value="13" step="1">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">Secondary video opacity</div>
+							<div class="input">
+								<input type="range" min="0" max="16", value="11" step="1">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">Main video blur</div>
+							<div class="input">
+								<input type="range" min="15" max="50" value="15">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">Secondary video blur</div>
+							<div class="input">
+								<input type="range" min="15" max="50" value="40">
+							</div>
+						</div>
+						<div class="row">
+							<div class="title">Tertiary video blur</div>
+							<div class="input">
+								<input type="range" min="15" max="50" value="20">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab" id="sources-tab">
+					<div class="c">
+						<div class="row">
+							Video: YouTube.com
+						</div>
+						<div class="row">
+							SFX: MixKit.co
+						</div>
+						<div class="row">
+							SFX: Freesound.org
+						</div>
+						<div class="row">
+							Audio: Newgrounds.com
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="right">
+			<div class="user">
+				<div class="header">
+					<div class="profile-pic"></div>
+					<div class="username">{{ username }}</div>
+				</div>
+				<div class="stats">
+					<div class="row">
+						<div class="name">Is a tree</div>
+						<div class="value">false</div>
+					</div>
+				</div>
+				<div class="actions">
+					<div class="log-out" id="log-out-btn">Log out</div>
+				</div>
+			</div>
+			<div class="buttons">
+				Settings is experimental and does nothing
+				<button id="reset-btn">Reset defaut</button>
+				<button>Save changes</button>
+			</div>
+		</div>
+	</div>
+	<div class="go-back" id="go-back">
+		<i class="fas fa-chevron-left"></i>
+	</div>
+	<script src="/static/javascript/settings.js"></script>
+	<script src="/static/javascript/user/config.js"></script>
+	<script src="/static/javascript/utils.js"></script>
+</body>
+</html>

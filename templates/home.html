@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shiroi Kagi | Home</title>
+
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" crossorigin="anonymous" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ">
+	<link href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp" rel="stylesheet">
+
+	<link rel="stylesheet" href="/static/style.css">
+	<link rel="stylesheet" href="/static/home.css">
+</head>
+<body>
+	<video id="bg-video" loop></video>
+	<div class="main-content">
+		<div class="left">
+			<div class="top">
+				<div class="loading" id="loading-song"></div>
+				<div class="song-title" id="song-title">Shaii</div>
+				<div class="song-progress-bar" id="s-progress">
+					<div class="p"></div>
+				</div>
+			</div>
+			<div class="center">
+				<div class="arrow-left" id="tab-go-left">
+					<i class="fas fa-chevron-left"></i>
+				</div>
+				<div class="content" id="tabs-content">
+					<div class="tab" todo="leaderboard" tab-selected="true">
+						<div class="leaderboard" id="leaderboard"></div>
+						<div class="spinner" id="leaderboard-spinner" style="opacity: 0;"></div>
+						<div class="message" id="leaderboard-msg">
+							<div>
+								Click on a level to see the leaderboard.<br>
+								Click it again to play.
+							</div>
+						</div>
+					</div>
+					<div class="tab" todo="current-stats">
+						<div class="profile">
+							<div class="header">
+								<div class="profile-pic"></div>
+								<div class="username">{{ username }}</div>
+							</div>
+							<div class="stats">
+								<div class="row">
+									<div class="key">Times played</div>
+									<div class="value" id="s-times-played">
+										<div class="spinner"></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="key">Times completed</div>
+									<div class="value" id="s-times-completed">
+										<div class="spinner"></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="key">Best score</div>
+									<div class="value" id="s-best-score">
+										<div class="spinner"></div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="key">Pressed keys</div>
+									<div class="value" id="s-pressed-keys">
+										<div class="spinner"></div>
+									</div>
+								</div>
+							</div>
+							<div class="actions">
+								<button onclick="setWindowUrl('/settings')">Profile</button>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="arrow-right" id="tab-go-right">
+					<i class="fas fa-chevron-right"></i>
+				</div>
+			</div>
+			<div class="bottom">
+				<button id="open-settings">
+					<i class="fas fa-cog"></i>
+					<div class="text">Settings</div>
+				</button>
+				<button id="btn-pause-song">
+					<i class="fas fa-pause"></i>
+					<div class="text">Pause</div>
+				</button>
+				<div class="tips-text" id="tips-text">Click the song again to start the level</div>
+			</div>
+		</div>
+		<div class="right">
+			<div class="songs" id="songs"></div>
+		</div>
+	</div>
+	<div id="loading-screen" style="display: none;">
+		<div></div>
+	</div>
+	<script src="/static/javascript/user/config.js"></script>
+	<script src="/static/javascript/utils.js"></script>
+	<script src="/static/javascript/animation_utils.js"></script>
+	<script src="/static/javascript/home.js"></script>
+</body>
+</html>

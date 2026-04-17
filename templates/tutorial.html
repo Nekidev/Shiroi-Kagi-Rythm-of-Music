@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Shiroi Kagi | Tutorial</title>
+
+	<link rel="stylesheet" href="/static/style.css">
+	<link rel="stylesheet" href="/static/tutorial.css">
+</head>
+<body>
+	<video src="" id="bg-video" loop></video>
+	<div class="main-content">
+		<div class="popup">
+			<div class="title">Tutorial</div>
+			<div class="content" id="popup-message">
+				Hey there! Welcome to the tutorial. You'll learn how to play, so pay attention!
+			</div>
+			<div class="buttons">
+				<button onclick="tutorialEnd()">Skip</button>
+				<button onclick="tutorialBack()">Back</button>
+				<button onclick="tutorialNext()">Next</button>
+			</div>
+		</div>
+	</div>
+	<div id="loading-screen" style="display: none;">
+		<div></div>
+	</div>
+	<script src="/static/javascript/utils.js"></script>
+	<script src="/static/javascript/tutorial.js"></script>
+</body>
+</html>

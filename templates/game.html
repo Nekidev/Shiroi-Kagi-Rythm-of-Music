@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="referrer" content="same-origin"/>
+	<meta http-equiv="Access-Control-Allow-Origin" content="*">
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Loading... | Shiroi Kagi</title>
+	<link rel="stylesheet" href="/static/style.css">
+	<link rel="stylesheet" href="/static/css/game.css">
+	<link rel="stylesheet" href="/static/css/anims.css">
+
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" crossorigin="anonymous" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ">
+	<link href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Material+Icons+Two+Tone|Material+Icons+Round|Material+Icons+Sharp" rel="stylesheet">
+</head>
+<body>
+	<video src="" id="bg-video"></video>
+	
+	<div id="start-game" class="start-game">
+		<div class="left">
+			<h1 id="song-name">Loading...</h1>
+			<div class="key-limit-warning">
+				<i class="fas fa-info-circle"></i>
+				<div class="text">This level has a high amount of objects and can be unestable in some devices.</div>
+			</div>
+		</div>
+		<div class="right">
+			<div class="profile">
+				<div class="header">
+					<div class="profile-pic"></div>
+					<div class="username">{{ username }}</div>
+				</div>
+				<div class="stats">
+					<div class="row">
+						<div class="k">Times played</div>
+						<div class="v" id="s-times-played">
+							<div class="loading" s="18px"></div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="k">Times completed</div>
+						<div class="v" id="s-times-completed">
+							<div class="loading" s="18px"></div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="k">Best score</div>
+						<div class="v" id="s-best-score">
+							<div class="loading" s="18px"></div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="k">Pressed keys</div>
+						<div class="v" id="s-pressed-keys">
+							<div class="loading" s="18px"></div>
+						</div>
+					</div>
+				</div>
+				<div class="actions">
+					<button>Share</button>
+					<button onclick="window.location.href = '/settings'">Profile</button>
+				</div>
+			</div>
+			<button id="start-game-btn">Loading...</button>
+		</div>
+		<div class="go-back-btn" id="go-back-btn">
+			<i class="fas fa-chevron-left"></i>
+		</div>
+	</div>
+
+	<div id="game-content" style="opacity: 0;">
+		<div id="progress-bar"></div>
+		<div class="top-info">
+			<div class="left">
+				<div class="top">
+					<div class="btn-sm" id="go-back">
+						<i class="fas fa-chevron-left"></i>
+					</div>
+					<div id="timer">0:00</div>
+				</div>
+			</div>
+			<div class="center">
+				<div class="top">
+					<div class="title">
+						<span id="game-song-name">
+						</span>
+					</div>
+					<div class="bar-container" id="top-bar-container">
+						<div class="bar" id="top-bar">
+							<div class="gradient" id="top-bar-gradient"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="right">
+				<div class="top">
+					<div class="points" id="points">
+						<div id="current-points">
+							00000
+						</div>
+						<div class="points-anim" id="points-anim">
+							
+						</div>
+					</div>
+					<div class="btn-sm" id="pause-btn">
+						<span class="material-icons-round">
+							pause
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="game-keys">
+			
+		</div>
+		<div class="fps" id="fps">FPS: 0</div>
+		<div class="visualizer" id="visualizer">
+			
+		</div>
+	</div>
+	<div id="pause-screen" style="opacity: 0;">
+		<div class="btn-sm" id="p-go-back">
+			<i class="fas fa-chevron-left"></i>
+		</div>
+		<div class="btn-sm" id="play-btn">
+			<span class="material-icons-round">
+				play_arrow
+			</span>
+		</div>
+		<div class="btn-sm" id="restart-btn">
+			<span class="material-icons-round">
+				refresh
+			</span>
+		</div>
+		<div class="btn-sm" id="fullscreen-btn">
+			<span class="material-icons-round">
+				fullscreen
+			</span>
+		</div>
+	</div>
+	<div id="lost-screen" class="lost-screen" style="opacity: 0;">
+		<div class="failed-anim">
+			FAIL
+		</div>
+		<div class="buttons">
+			<button id="lost-restart-game">Restart</button>
+			<button id="lost-go-back">Back to menu</button>
+		</div>
+	</div>
+	<div id="level-ended-screen" class="level-ended-screen" style="opacity: 0;">
+		<div class="message" id="lvl-completed-msg">LEVEL COMPLETED</div>
+		<div class="content" id="lvl-completed-content">
+			<div class="title">Points</div>
+			<div class="value">0</div>
+		</div>
+		<div class="actions" id="lvl-completed-actions" style="display: none;">
+			<div class="title"></div>
+			<div class="buttons">
+				<button onclick="window.location.reload()">Restart</button>
+				<button onclick="setWindowUrl('/song')">Back to menu</button>
+			</div>
+		</div>
+	</div>
+	<div id="loading-screen" style="display: none;">
+		<div></div>
+	</div>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js" ></script>
+	<script src="/static/javascript/utils.js"></script>
+	<script src="/static/javascript/game_grid.js"></script>
+	<script src="/static/javascript/audio_visualizer.js"></script>
+	<script src="/static/javascript/animation_utils.js"></script>
+	<script src="/static/javascript/anims.js"></script>
+	<script src="/static/javascript/game.js"></script>
+</body>
+</html>

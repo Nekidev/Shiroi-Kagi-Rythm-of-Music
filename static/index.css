@@ -1,0 +1,174 @@
+body {
+	background-color: black;
+}
+
+@keyframes label-anim {
+	0% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes shic-anim {
+	0% {
+		content: "Something HUGE is coming"
+	}
+	25% {
+		content: "Something HUGE is coming."
+	}
+	50% {
+		content: "Something HUGE is coming.."
+	}
+	75% {
+		content: "Something HUGE is coming..."
+	}
+	100% {
+		content: "Something HUGE is coming"
+	}
+}
+
+@keyframes loading-anim {
+	0% {
+		content: "Loading"
+	}
+	25% {
+		content: "Loading."
+	}
+	50% {
+		content: "Loading.."
+	}
+	75% {
+		content: "Loading..."
+	}
+	100% {
+		content: "Loading"
+	}
+}
+
+body {
+	margin: 0;
+}
+
+#bg-video {
+	filter: blur(20px);
+}
+
+.main-content {
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	background-color: #000;
+	transition: background-color 2s;
+	transition-delay: 2s;
+	height: 100vh;
+	width: 100vw;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 200px;
+	align-items: center;
+}
+
+.main-content > .content {
+	opacity: 0;
+	transition: opacity 2s;
+	transition-delay: 2s;
+}
+
+.main-content > .loading {
+	transition: opacity 2s;
+}
+
+.main-content > .loading::after {
+	position: absolute;
+	bottom: 30px;
+	left: 0;
+	right: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	max-width: fit-content;
+	margin: auto;
+	content: "Something HUGE is coming.";
+	animation: shic-anim 1.5s infinite;
+	transition: opacity 2s;
+}
+
+.main-content > .loading.l::after {
+	animation: loading-anim 1.5s infinite;
+}
+
+.main-content .title::after {
+	font-size: calc(16px * 5);
+	font-weight: 700;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 30vh;
+	right: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	content: "Shiroi Kagi";
+}
+
+.main-content .label {
+	font-size: 22px;
+	animation: label-anim 2s infinite;
+	position: fixed;
+	top: 50vh;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+}
+
+.main-content .info {
+	font-size: 16px;
+	bottom: 15px;
+	right: 15px;
+	max-width: fit-content;
+	text-align: center;
+	position: fixed;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+}
+
+.main-content .credits {
+	position: fixed;
+	bottom: 15px;
+	left: 15px;
+	cursor: pointer;
+}
+
+.main-content .credits:hover {
+	text-decoration: underline;
+}
+
+.fullscreen-btn {
+	top: 15px;
+	right: 15px;
+	background-color: transparent;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: .2s;
+	position: fixed;
+}
+
+.fullscreen-btn:hover {
+	transform: scale(1.1);
+}

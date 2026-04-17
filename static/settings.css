@@ -1,0 +1,202 @@
+#bg-video {
+	filter: blur(40px);
+}
+
+.main-content {
+	display: flex;
+	flex-direction: row;
+	gap: 20px;
+	padding: 20px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	background-color: #0004;
+}
+
+.main-content > .left {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.main-content > .left > .tabs {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	border: 3px solid white;
+	border-radius: 10px;
+	justify-content: stretch;
+	text-align: center;
+}
+
+.main-content > .left > .tabs > .tab {
+	padding: 7px;
+	flex: 1;
+	transition: .2s;
+	border-radius: 10px;
+	cursor: pointer;
+	margin: -1px;
+}
+
+.main-content > .left > .tabs > .tab:hover {
+	background-color: white;
+	color: black;
+}
+
+.main-content > .left > .content {
+	flex: 1;
+	position: relative;
+	overflow: hidden;
+}
+
+.main-content > .left > .content > .tab {
+	height: 100%;
+	width: 100%;
+	overflow-y: auto;
+	opacity: 0;
+	transition: .3s;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	font-size: 18px;
+}
+
+.main-content > .left > .content > .tab > .c {
+	min-height: fit-content;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: calc(100% - 5px);
+}
+
+.main-content > .left > .content > .tab > .c > .row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 18px;
+}
+
+.main-content > .left > .content > .tab:first-child {
+	opacity: 1;
+}
+
+.main-content > .right {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.main-content > .right > .user {
+	width: 250px;
+	border: 3px solid white;
+	border-radius: 10px;
+	height: fit-content;
+}
+
+.main-content > .right > .user > .header {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 20px;
+	border-bottom: 3px solid white;
+	align-items: center;
+	font-size: 18px;
+}
+
+.main-content > .right > .user > .header > .profile-pic {
+	height: 50px;
+	width: 50px;
+	border-radius: 50%;
+	border: 3px solid white;
+}
+
+.main-content > .right > .user > .stats {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	border-bottom: 3px solid white;
+	padding: 10px;
+}
+
+.main-content > .right > .user > .stats > .row {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 18px;
+}
+
+.main-content > .right > .user > .actions {
+	padding: 10px;
+	position: relative;
+}
+
+.main-content > .right > .user > .actions > .log-out {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	color: black;
+	background-color: white;
+	border: 3px solid white;
+	padding: 5px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: .2s;
+}
+
+.main-content > .right > .user > .actions > .log-out:hover {
+	box-shadow: 0 0 5px white;
+}
+
+.main-content > .right > .buttons {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.main-content > .right > .buttons > button {
+	padding: 10px;
+    font-size: 20px;
+    font-family: 'Gemunu Libre', sans-serif;
+    background-color: transparent;
+    color: white;
+    border: 3px solid white;
+    border-radius: 10px;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.main-content > .right > .buttons > button:hover {
+	background-color: white;
+	color: black;
+	box-shadow: 0 0 5px white;
+}
+
+.go-back {
+	position: fixed;
+	bottom: 20px;
+	left: 20px;
+	border: 3px solid white;
+	width: 30px;
+	height: 30px;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	transition: .2s;
+	cursor: pointer;
+}
+
+.go-back:hover {
+	background-color: white;
+	color: black;
+	box-shadow: 0 0 5px white;
+}

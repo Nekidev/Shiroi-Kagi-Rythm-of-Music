@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@200;300;400;500;600;700;800&display=swap');
+
+@keyframes loading-screen-text-anim {
+	0% {
+		content: "Loading"
+	}
+	25% {
+		content: "Loading."
+	}
+	50% {
+		content: "Loading.."
+	}
+	75% {
+		content: "Loading..."
+	}
+	100% {
+		content: "Loading"
+	}
+}
+
+:root {
+	--v-dark-blue-7: #002A52;
+	--v-dark-blue-8: #00203D;
+	--v-dark-blue-9: #001529; /* Previous background */
+}
+
+* {
+	outline: none;
+}
+
+body {
+	margin: 0;
+	background-color: #000;
+	font-family: 'Gemunu Libre', sans-serif;
+	color: white;
+}
+
+#bg-video {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+#loading-screen {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	padding: 20px;
+	background-color: black;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	transition: 2s;
+	opacity: 0;
+	z-index: 100;
+}
+
+#loading-screen div {
+	position: relative;
+}
+
+#loading-screen div::after {
+	position: fixed;
+	bottom: 30px;
+	left: 0;
+	right: 0;
+	display: block;
+	max-width: fit-content;
+	margin: auto;
+	content: "Loading...";
+	animation: loading-screen-text-anim 1.5s infinite;
+	transition: opacity 2s;
+}
+
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5px;
+  background: transparent;
+  outline: none;
+  border-radius: 100px;
+  /*overflow: hidden;*/
+  background-color: #0005;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  background: white;
+  cursor: pointer;
+  border-radius: 10px;
+  /*box-shadow: -1000px 0 0 1000px white;*/
+}
+
+input[type="range"]::-moz-range-progress {
+	background-color: white;
+	border-top-left-radius: 100px;
+	border-bottom-left-radius: 100px;
+	height: 5px;
+}
